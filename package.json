@@ -1,0 +1,38 @@
+{
+  "name": "taskmaster-backend",
+  "version": "1.0.0",
+  "description": "Collaborative Task Tracking Backend API with JWT auth, team RBAC, WebSocket live notifications, AI task breakdown, Prisma schema, and zero-dependency runtime.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/api.test.js",
+    "check": "node --check src/server.js && node --check src/app.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev"
+  },
+  "keywords": [
+    "nodejs",
+    "rest-api",
+    "jwt",
+    "rbac",
+    "websocket",
+    "prisma",
+    "postgresql",
+    "openapi",
+    "task-tracker"
+  ],
+  "author": "Harshal Dawande",
+  "license": "MIT",
+  "devDependencies": {
+    "prisma": "^5.22.0",
+    "typescript": "^5.6.3"
+  },
+  "optionalDependencies": {
+    "@prisma/client": "^5.22.0"
+  }
+}
