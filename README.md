@@ -1,4 +1,4 @@
-# TaskMaster Backend API
+﻿# TaskMaster Backend API
 
 ![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=node.js&logoColor=white)
 ![TypeScript / ESM](https://img.shields.io/badge/TypeScript-ESM-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -8,6 +8,8 @@
 ![Tests Passing](https://img.shields.io/badge/Tests-6%2F6%20Passing-15803D?style=flat-square)
 
 **Executive TL;DR:** TaskMaster is a collaborative task tracking backend designed around a **zero-dependency runnable core** (Node.js built-ins `http`, `crypto`, `node:test`, `node:assert`) with **swappable Repository (`Memory` / `Prisma + PostgreSQL`)** and **AI Task Breakdown Provider (`Offline` / `Gemini` / `OpenAI`)** abstractions. It ships production-grade authentication (`scrypt` + HS256 JWT rotation with `jti` replay protection), team-scoped RBAC (`OWNER`, `ADMIN`, `MEMBER`), real-time RFC 6455 WebSocket notifications, comments & attachment metadata, OpenAPI 3.1 docs, Postman collection, and Docker Compose orchestration.
+
+![taskmaster openapi docs](./assets/preview.png)
 
 ---
 
@@ -280,14 +282,14 @@ ws://localhost:3000/ws?token=<accessToken>
 ```
 
 Events broadcast to members of the affected team:
-- `connection.ready` — sent immediately after handshake
-- `task.created` — new task created (including AI-persisted subtasks)
-- `task.updated` — task fields modified
-- `task.deleted` — task removed
-- `task.assigned` — task assignee set or changed
-- `comment.created` — comment added to a task
-- `attachment.added` — attachment metadata added to a task
-- `team.member_added` — member added to a team
+- `connection.ready` â€” sent immediately after handshake
+- `task.created` â€” new task created (including AI-persisted subtasks)
+- `task.updated` â€” task fields modified
+- `task.deleted` â€” task removed
+- `task.assigned` â€” task assignee set or changed
+- `comment.created` â€” comment added to a task
+- `attachment.added` â€” attachment metadata added to a task
+- `team.member_added` â€” member added to a team
 
 ---
 
@@ -310,3 +312,11 @@ Events broadcast to members of the affected team:
 - **RBAC enforcement**: Every team, task, comment, and attachment endpoint verifies team membership and role before reading or mutating state, returning `403 Forbidden` on violations.
 - **HTTP hardening**: Payload size cap (`1 MB` default), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and explicit CORS headers.
 - **Production checklist**: Supply strong random `JWT_SECRET` and `JWT_REFRESH_SECRET` values (32+ bytes), terminate TLS at a reverse proxy, and configure `DATABASE_URL` with a Prisma repository implementation.
+
+---
+
+<div align="center">
+  <a href="https://github.com/iHarshalDawande">
+    <img src="./assets/hrshl-mark.png" alt="hrshl." width="96" />
+  </a>
+</div>
