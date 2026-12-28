@@ -1,11 +1,15 @@
 # TaskMaster Backend API
 
+[![CI](https://github.com/iHarshalDawande/taskmaster-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/iHarshalDawande/taskmaster-backend/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-117A4B?style=flat-square)
+![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/taskmaster-backend?style=flat-square&color=1858D6)
 ![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=node.js&logoColor=white)
-![TypeScript / ESM](https://img.shields.io/badge/TypeScript-ESM-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Prisma + Postgres](https://img.shields.io/badge/Prisma-PostgreSQL%2016-2D3748?style=flat-square&logo=prisma&logoColor=white)
 ![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-6BA539?style=flat-square&logo=openapiinitiative&logoColor=white)
-![RFC 6455 WebSockets](https://img.shields.io/badge/WebSockets-RFC%206455-0F766E?style=flat-square)
 ![Tests Passing](https://img.shields.io/badge/Tests-6%2F6%20Passing-15803D?style=flat-square)
+
+> **In Plain English:** The backend engine for a team task app (like a lightweight Jira/Linear) — handling logins, team permissions, live notifications, and AI-assisted task breakdowns.
+
+> **Why I Built This & Trade-offs (Hiring Managers):** Many backend portfolios break when reviewers don't have Postgres running. I built a **swappable Repository layer** (zero-dependency in-memory default + real `prisma/schema.prisma` for Postgres) and a **swappable AI provider** so anyone can boot the server and run all integration tests in seconds while preserving production auth (`scrypt` + rotating JWT `jti` + RBAC `403`s). **Next:** rate limiting, S3 presigned uploads, and Redis pub/sub for multi-node WebSockets.
 
 **Executive TL;DR:** TaskMaster is a collaborative task tracking backend designed around a **zero-dependency runnable core** (Node.js built-ins `http`, `crypto`, `node:test`, `node:assert`) with **swappable Repository (`Memory` / `Prisma + PostgreSQL`)** and **AI Task Breakdown Provider (`Offline` / `Gemini` / `OpenAI`)** abstractions. It ships production-grade authentication (`scrypt` + HS256 JWT rotation with `jti` replay protection), team-scoped RBAC (`OWNER`, `ADMIN`, `MEMBER`), real-time RFC 6455 WebSocket notifications, comments & attachment metadata, OpenAPI 3.1 docs, Postman collection, and Docker Compose orchestration.
 
