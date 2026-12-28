@@ -2,6 +2,8 @@
 
 a collaborative task tracking backend built with a zero-dependency Node.js core (`http`, `crypto`, `node:test`, `node:assert`). it includes rotating JWT auth, team-scoped RBAC, task CRUD with filtering and search, comments and attachments, RFC 6455 WebSocket notifications, an AI task breakdown endpoint, OpenAPI 3.1 docs, and a Prisma + PostgreSQL schema.
 
+![taskmaster openapi docs](./assets/preview.png)
+
 ## quick start
 
 ```bash
