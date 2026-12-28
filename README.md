@@ -1,17 +1,32 @@
+<div align="center">
+
 # TaskMaster Backend API
 
+**Collaborative task tracking with rotating JWT auth, team RBAC, live WebSockets, and AI task breakdowns — runnable in seconds.**
+
 [![CI](https://github.com/iHarshalDawande/taskmaster-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/iHarshalDawande/taskmaster-backend/actions/workflows/ci.yml)
-![License: MIT](https://img.shields.io/badge/License-MIT-117A4B?style=flat-square)
-![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/taskmaster-backend?style=flat-square&color=1858D6)
+![License: MIT](https://img.shields.io/badge/License-MIT-0f766e?style=flat-square)
+![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/taskmaster-backend?style=flat-square&color=1d4ed8)
 ![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=node.js&logoColor=white)
 ![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-6BA539?style=flat-square&logo=openapiinitiative&logoColor=white)
-![Tests Passing](https://img.shields.io/badge/Tests-6%2F6%20Passing-15803D?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-6%2F6%20PASS-0f766e?style=flat-square)
 
-> **In Plain English:** The backend engine for a team task app (like a lightweight Jira/Linear) — handling logins, team permissions, live notifications, and AI-assisted task breakdowns.
+[Architecture](#system-architecture) · [RBAC Matrix](#rbac-permission-matrix) · [API Reference](#api-reference) · [Security](#security-notes)
 
-> **Why I Built This & Trade-offs (Hiring Managers):** Many backend portfolios break when reviewers don't have Postgres running. I built a **swappable Repository layer** (zero-dependency in-memory default + real `prisma/schema.prisma` for Postgres) and a **swappable AI provider** so anyone can boot the server and run all integration tests in seconds while preserving production auth (`scrypt` + rotating JWT `jti` + RBAC `403`s). **Next:** rate limiting, S3 presigned uploads, and Redis pub/sub for multi-node WebSockets.
+</div>
 
-**Executive TL;DR:** TaskMaster is a collaborative task tracking backend designed around a **zero-dependency runnable core** (Node.js built-ins `http`, `crypto`, `node:test`, `node:assert`) with **swappable Repository (`Memory` / `Prisma + PostgreSQL`)** and **AI Task Breakdown Provider (`Offline` / `Gemini` / `OpenAI`)** abstractions. It ships production-grade authentication (`scrypt` + HS256 JWT rotation with `jti` replay protection), team-scoped RBAC (`OWNER`, `ADMIN`, `MEMBER`), real-time RFC 6455 WebSocket notifications, comments & attachment metadata, OpenAPI 3.1 docs, Postman collection, and Docker Compose orchestration.
+<br/>
+
+<details>
+<summary><strong>Design rationale, trade-offs & what's next</strong></summary>
+
+<br/>
+
+- **Why this shape:** Backend projects often stall reviewers who don't have PostgreSQL running locally. A clean **Repository contract** pairs a zero-dependency in-memory default with a real `prisma/schema.prisma` targeting Postgres, while keeping production auth (`scrypt` + rotating HS256 `jti` refresh tokens) and RFC 6455 WebSockets intact.
+- **Key trade-off:** Using Node 20+ built-ins keeps startup instant and tests self-contained, at the cost of a thin internal router instead of Express middleware plugins.
+- **What's next:** Redis pub/sub for multi-node WebSocket fan-out, auth rate limiting, and S3 presigned attachment uploads.
+
+</details>
 
 ---
 
@@ -314,3 +329,13 @@ Events broadcast to members of the affected team:
 - **RBAC enforcement**: Every team, task, comment, and attachment endpoint verifies team membership and role before reading or mutating state, returning `403 Forbidden` on violations.
 - **HTTP hardening**: Payload size cap (`1 MB` default), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and explicit CORS headers.
 - **Production checklist**: Supply strong random `JWT_SECRET` and `JWT_REFRESH_SECRET` values (32+ bytes), terminate TLS at a reverse proxy, and configure `DATABASE_URL` with a Prisma repository implementation.
+
+---
+
+<div align="center">
+  <a href="https://github.com/iHarshalDawande">
+    <img src="./assets/hrshl-mark.png" alt="hrshl." width="110" />
+  </a>
+  <br/>
+  <sub>Built by <a href="https://github.com/iHarshalDawande">Harshal Dawande</a> · <a href="https://github.com/iHarshalDawande/portfolio-showcase-site">Portfolio</a> · MIT License</sub>
+</div>
